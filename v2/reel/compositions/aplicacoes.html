@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; color:#1E1914; }
+    #ap-painel { position:absolute; inset:0; background:#F2AE1C; overflow:hidden; }
+    #ap-lista { position:absolute; left:90px; top:0; width:900px; }
+    .ap-c { position:relative; width:900px; height:506px; margin-bottom:44px; border-radius:28px; overflow:hidden; box-shadow:0 24px 50px #1E191455; background:#F6EFE3; }
+    .ap-c img { width:100%; height:100%; object-fit:cover; }
+    .ap-c span { position:absolute; left:24px; bottom:22px; background:#15110E; color:#F6EFE3; font-size:28px; padding:8px 22px; border-radius:40px; }
+    #ap-cab { position:absolute; left:0; right:0; top:0; height:360px; background:linear-gradient(#F2AE1C 65%, #F2AE1C00); }
+    #ap-tit { position:absolute; left:0; right:0; top:250px; text-align:center; font-size:40px; font-weight:700; letter-spacing:2px; }
+  </style>
+  <div id="root" data-composition-id="aplicacoes" data-width="1080" data-height="1920">
+    <div id="ap-painel">
+      <div id="ap-lista">
+        <div class="ap-c"><img src="assets/3d_f1b_frente_dia.jpg" alt=""><span>fachada · dia</span></div>
+        <div class="ap-c"><img src="assets/3d_f1b_frente_noite.jpg" alt=""><span>fachada · noite</span></div>
+        <div class="ap-c"><img src="assets/3d_f1b_diagonal_tarde.jpg" alt=""><span>esquina · fim de tarde</span></div>
+        <div class="ap-c"><img src="assets/F_padrao_tropical.jpg" alt=""><span>padrão tropical</span></div>
+        <div class="ap-c" style="background:#F6EFE3"><img src="assets/C_horizontal.jpg" alt="" style="object-fit:contain"><span>versão horizontal</span></div>
+      </div>
+      <div id="ap-cab"><div id="ap-tit">aplicações <span style="opacity:.45;letter-spacing:6px">· · ·</span></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ap-painel", { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#ap-lista", { y: 1500 }, { y: -1050, duration: 3.6, ease: "power1.inOut" }, 0.1);
+    tl.fromTo("#ap-tit", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4);
+    window.__timelines["aplicacoes"] = tl;
+  </script>
+</template>

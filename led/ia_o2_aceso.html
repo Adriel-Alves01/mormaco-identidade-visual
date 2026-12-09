@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500&display=block" rel="stylesheet"><style>body{margin:0}</style></head><body><svg id="s" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900"><defs><filter id="t" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="6" result="b"/><feGaussianBlur in="SourceGraphic" stdDeviation="18" result="c"/><feComponentTransfer in="c" result="c2"><feFuncA type="linear" slope=".55"/></feComponentTransfer><feMerge><feMergeNode in="c2"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="g" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur in="SourceGraphic" stdDeviation="2.5" result="a"/><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b"/><feGaussianBlur in="SourceGraphic" stdDeviation="28" result="c"/><feMerge><feMergeNode in="c"/><feMergeNode in="b"/><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1600" height="900" fill="#120f0c"/>
+<g id="grp">
+<text id="w" x="0" y="500" font-family="Alfa Slab One" font-size="172" letter-spacing="9" fill="#FFF3DC" filter="url(#t)">MORMAÇ</text>
+<image id="ic" href="ia_o2_on_g.png" width="214.7" height="161.0" y="342.1" filter="url(#g)"/>
+</g>
+<text id="sub" x="800" y="610" text-anchor="middle" font-family="Oswald" font-weight="500" font-size="48" letter-spacing="19" fill="#E8452F" filter="url(#g)">BAR E PETISCARIA</text>
+<script>
+document.fonts.ready.then(()=>{
+ const w=document.getElementById('w').getComputedTextLength();
+ const ic=document.getElementById('ic'); ic.setAttribute('x', w + 15.5 - 0.8);
+ const bb=document.getElementById('grp').getBBox();
+ document.getElementById('grp').setAttribute('transform','translate('+(800-bb.width/2-bb.x)+',0)');
+});
+</script></svg></body></html>

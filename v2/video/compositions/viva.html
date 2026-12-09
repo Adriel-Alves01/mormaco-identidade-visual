@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:Oswald; color:#FFF5E1; }
+    #vv-fundo { position:absolute; inset:0; background:#E3311D; }
+    #vv-cab { position:absolute; left:150px; top:300px; width:620px; text-shadow:0 5px 0 #1E1914; }
+    .vv-num { font-size:150px; font-weight:600; line-height:1; }
+    .vv-tit { font-size:84px; font-weight:600; line-height:1.02; margin-top:14px; }
+    .vv-sub { font-size:32px; margin-top:26px; text-shadow:0 3px 0 #1E1914; }
+    .vv-c { position:absolute; left:1000px; top:150px; width:700px; height:770px; }
+    .vv-c img { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:22px; box-shadow:0 0 0 6px #1E1914, 0 30px 60px #1E191455; }
+  </style>
+  <div id="root" data-composition-id="viva" data-width="1920" data-height="1080">
+    <div id="vv-fundo"></div>
+    <div id="vv-cab"><div class="vv-num">06</div><div class="vv-tit">CORES MAIS VIVAS</div><div class="vv-sub">Logo e selo em três combinações.</div></div>
+    <div class="vv-c" id="vv-c0"><img src="assets/A_viva.jpg" style="width:640px" alt=""></div>
+    <div class="vv-c" id="vv-c1"><img src="assets/A_amarela.jpg" style="width:640px" alt=""></div>
+    <div class="vv-c" id="vv-c2"><img src="assets/A_amarela_fundo_verde.jpg" style="width:640px" alt=""></div>
+    <div class="vv-c" id="vv-c3"><img src="assets/B_viva.jpg" style="width:680px" alt=""></div>
+    <div class="vv-c" id="vv-c4"><img src="assets/B_amarela.jpg" style="width:680px" alt=""></div>
+    <div class="vv-c" id="vv-c5"><img src="assets/B_amarela_anel_vermelho.jpg" style="width:680px" alt=""></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cores = ["#E3311D", "#FFB703", "#00924A", "#E3311D", "#FFB703", "#00924A"];
+    tl.fromTo("#vv-fundo", { clipPath: "circle(0% at 70% 50%)" }, { clipPath: "circle(120% at 70% 50%)", duration: 0.5, ease: "power2.inOut" }, 0);
+    tl.fromTo("#vv-cab > div", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.09, ease: "power4.out" }, 0.35);
+    const passo = 0.98;
+    for (let i = 0; i < 6; i++) {
+      const t = 0.4 + i * passo, c = "#vv-c" + i;
+      tl.fromTo(c, { x: 1100, opacity: 1, rotation: 6, filter: "blur(18px)" }, { x: 0, rotation: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, t);
+      if (i > 0) tl.to("#vv-fundo", { backgroundColor: cores[i], duration: 0.35, ease: "power2.inOut" }, t);
+      if (i < 5) tl.to(c, { y: -1150, rotation: -4, filter: "blur(18px)", duration: 0.3, ease: "power3.in" }, t + passo - 0.18);
+    }
+    tl.to("#vv-cab > div", { opacity: 0, filter: "blur(8px)", duration: 0.15, stagger: 0.04, ease: "power2.in" }, 6.6);
+    tl.to("#vv-c5", { scale: 0.4, opacity: 0, duration: 0.35, ease: "power3.in" }, 6.6);
+    window.__timelines["viva"] = tl;
+  </script>
+</template>

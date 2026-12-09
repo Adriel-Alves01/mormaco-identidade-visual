@@ -1,0 +1,3 @@
+A_florido_sol 1000 1100
+A_florido_verde 1000 1100
+B_florido_selo 1000 1000

@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#F6EFE3; overflow:hidden; font-family:Oswald; color:#1E1914; }
+    #vs-cab { position:absolute; left:225px; top:70px; display:flex; align-items:baseline; gap:28px; }
+    .vs-num { font-size:96px; font-weight:600; color:#C8402A; line-height:1; }
+    .vs-tit { font-size:72px; font-weight:600; line-height:1; }
+    .vs-cart { position:absolute; text-align:center; }
+    .vs-cart img { display:block; width:100%; border-radius:16px; box-shadow:0 18px 40px #1E191426, 0 0 0 2px #1E191414; }
+    .vs-cart div { font-size:28px; letter-spacing:3px; margin-top:14px; font-weight:500; }
+  </style>
+  <div id="root" data-composition-id="versoes" data-width="1920" data-height="1080">
+    <div id="vs-cab"><div class="vs-num">05</div><div class="vs-tit">VERSÕES</div></div>
+    <div class="vs-cart" style="left:225px;top:200px;width:330px"><img src="assets/A_por_do_sol.jpg" alt=""><div>PRINCIPAL</div></div>
+    <div class="vs-cart" style="left:605px;top:200px;width:330px"><img src="assets/A_verde.jpg" alt=""><div>CÍRCULO VERDE</div></div>
+    <div class="vs-cart" style="left:985px;top:216px;width:330px"><img src="assets/B_selo.jpg" alt=""><div>SELO</div></div>
+    <div class="vs-cart" style="left:1365px;top:200px;width:330px"><img src="assets/D_umacor.jpg" alt=""><div>1 COR</div></div>
+    <div class="vs-cart" style="left:455px;top:690px;width:720px"><img src="assets/C_horizontal.jpg" alt=""><div>HORIZONTAL</div></div>
+    <div class="vs-cart" style="left:1225px;top:690px;width:240px"><img src="assets/E_icones.jpg" alt=""><div>ÍCONES</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#vs-cab > div", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power4.out" }, 0.1);
+    tl.fromTo(".vs-cart", { opacity: 0, scale: 0.82, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, stagger: 0.13, ease: "expo.out" }, 0.3);
+    tl.to(".vs-cart, #vs-cab", { x: -500, opacity: 0, filter: "blur(14px)", duration: 0.35, stagger: 0.03, ease: "power3.in" }, 4.6);
+    window.__timelines["versoes"] = tl;
+  </script>
+</template>

@@ -1,0 +1,69 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; color:#F6EFE3; }
+    #lg-pos { position:absolute; left:90px; top:340px; width:1000px; height:1100px; transform:scale(0.9); transform-origin:0 0; }
+    #lg-logo { position:absolute; left:0; top:0; width:1000px; height:1100px; transform-origin:500px 600px; }
+    #lg-logo > * { position:absolute; left:0; top:0; width:1000px; height:1100px; }
+    #lg-tatu { left:118.4px; top:51.5px; width:759.4px; height:759.4px; }
+    #lg-tatu img { position:absolute; }
+    #lg-linha { left:0; top:0; width:100%; height:100%; }
+    #lg-halo { left:10.75%; top:8.5%; width:79%; height:84.15%; }
+    .pill { position:absolute; left:340px; width:400px; text-align:center; padding:14px 0; border:3px solid #F2AE1C; border-radius:60px; font-size:40px; font-weight:600; color:#F2AE1C; white-space:nowrap; }
+    #lg-pill { top:250px; }
+    #lg-leg { position:absolute; left:0; right:0; top:1285px; text-align:center; font-size:32px; color:#F6EFE3b0; }
+  </style>
+  <div id="root" data-composition-id="logo" data-width="1080" data-height="1920">
+    <div id="lg-pill" class="pill">a logo</div>
+    <div id="lg-pos"><div id="lg-logo">
+      <svg viewBox="0 0 1000 1100">
+        <defs>
+          <clipPath id="lg-disco"><circle cx="500" cy="640" r="390"/></clipPath>
+          <clipPath id="lg-sobe"><rect id="lg-sobe-r" x="0" y="1030" width="1000" height="800"/></clipPath>
+          <linearGradient id="lg-poente" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="640"><stop offset="0.15" stop-color="#B8241A"/><stop offset="0.6" stop-color="#E0402A"/><stop offset="1" stop-color="#F58A2A"/></linearGradient>
+        </defs>
+        <g id="lg-guias" stroke="#F6EFE3" stroke-opacity=".3" stroke-width="2" fill="none" stroke-dasharray="10 8">
+          <line x1="500" y1="160" x2="500" y2="1080"/><line x1="10" y1="640" x2="990" y2="640"/>
+          <circle cx="500" cy="640" r="390"/><line x1="30" y1="920" x2="970" y2="920"/>
+        </g>
+        <g clip-path="url(#lg-sobe)">
+          <circle cx="500" cy="640" r="390" fill="url(#lg-poente)"/>
+          <g clip-path="url(#lg-disco)">
+            <rect class="lg-faixa" x="0" y="520" width="1000" height="8" fill="#F2AE1C"/>
+            <rect class="lg-faixa" x="0" y="556" width="1000" height="11" fill="#F2AE1C"/>
+            <rect class="lg-faixa" x="0" y="596" width="1000" height="15" fill="#F2AE1C"/>
+          </g>
+        </g>
+        <circle id="lg-anel" cx="500" cy="640" r="390" fill="none" stroke="#1E1914" stroke-width="8" stroke-dasharray="2451" stroke-dashoffset="2451" transform="rotate(-90 500 640)"/>
+      </svg>
+      <div id="lg-tatu"><img id="lg-linha" src="assets/tatu_linha.png" alt=""><img id="lg-halo" src="assets/tatu_logo.png" alt=""></div>
+      <svg viewBox="0 0 1000 1100">
+        <path id="lg-placa" d="M60,640 H940 L940,640 L970,670 V890 L940,920 H60 L30,890 V670 Z" fill="#C8402A" stroke="#1E1914" stroke-width="10" stroke-linejoin="round"/>
+        <path id="lg-filete" d="M74,654 H926 L956,684 V876 L926,906 H74 L44,876 V684 Z" fill="none" stroke="#F6EFE3" stroke-width="4" stroke-dasharray="2200" stroke-dashoffset="2200"/>
+        <path id="lg-fita" d="M120,900 H880 L850,945 L880,990 H120 L150,945 Z" fill="#1E7F4A" stroke="#1E1914" stroke-width="8" stroke-linejoin="round"/>
+      </svg>
+      <img class="lg-letra" src="assets/letra0.png" alt=""><img class="lg-letra" src="assets/letra1.png" alt=""><img class="lg-letra" src="assets/letra2.png" alt=""><img class="lg-letra" src="assets/letra3.png" alt=""><img class="lg-letra" src="assets/letra4.png" alt=""><img class="lg-letra" src="assets/letra5.png" alt=""><img class="lg-letra" src="assets/letra6.png" alt="">
+      <img id="lg-subt" src="assets/subtitulo.png" alt="">
+    </div></div>
+    <div id="lg-leg">o sol se põe atrás do tatu</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#lg-pill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.1);
+    tl.fromTo("#lg-tatu", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.fromTo("#lg-halo", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.35);
+    tl.fromTo("#lg-linha", { opacity: 1 }, { opacity: 0, duration: 0.25 }, 0.55);
+    tl.fromTo("#lg-guias", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
+    tl.fromTo("#lg-anel", { attr: { "stroke-dashoffset": 2451 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.inOut" }, 0.45);
+    tl.fromTo("#lg-sobe-r", { attr: { y: 1030 } }, { attr: { y: 240 }, duration: 0.6, ease: "power3.out" }, 0.75);
+    tl.fromTo(".lg-faixa", { x: -1000 }, { x: 0, duration: 0.4, stagger: 0.07, ease: "expo.out" }, 1.0);
+    tl.fromTo("#lg-placa", { scaleX: 0, svgOrigin: "500 780" }, { scaleX: 1, svgOrigin: "500 780", duration: 0.45, ease: "expo.out" }, 1.35);
+    tl.fromTo("#lg-filete", { attr: { "stroke-dashoffset": 2200 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.inOut" }, 1.55);
+    tl.fromTo(".lg-letra", { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.06, ease: "back.out(1.7)" }, 1.7);
+    tl.fromTo("#lg-fita", { scaleX: 0, svgOrigin: "500 945" }, { scaleX: 1, svgOrigin: "500 945", duration: 0.4, ease: "expo.out" }, 2.25);
+    tl.fromTo("#lg-subt", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.5);
+    tl.to("#lg-guias", { opacity: 0, duration: 0.3 }, 2.6);
+    tl.fromTo("#lg-leg", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 2.7);
+    tl.fromTo("#lg-logo", { scale: 1 }, { scale: 1.05, duration: 2.0, ease: "power1.inOut" }, 2.7);
+    window.__timelines["logo"] = tl;
+  </script>
+</template>

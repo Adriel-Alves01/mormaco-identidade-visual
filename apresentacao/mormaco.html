@@ -1,0 +1,122 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+@page{size:1600px 1000px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter;color:#1E1914;background:#F6EFE3}
+.pg{width:1600px;height:1000px;position:relative;overflow:hidden;page-break-after:always;padding:70px 80px;background:#F6EFE3}
+.pg.dk{background:#1E1914;color:#F6EFE3}.pg.ve{background:#1E7F4A;color:#F6EFE3}
+.num{position:absolute;top:70px;right:80px;font:600 15px Oswald;letter-spacing:.2em;opacity:.55}
+.k{font:600 16px Oswald;letter-spacing:.25em;text-transform:uppercase;color:#C8402A;margin-bottom:12px}
+.dk .k,.ve .k{color:#F2AE1C}
+h2{font:400 58px/1 'Alfa Slab One';margin-bottom:14px}
+p.l{font-size:19px;line-height:1.5;max-width:760px;opacity:.85}
+.row{display:flex;gap:40px;align-items:flex-end;position:absolute;left:80px;right:80px;bottom:70px}
+.fig{flex:1;display:flex;flex-direction:column;align-items:center}
+.fig .box{width:100%;display:flex;align-items:center;justify-content:center;border-radius:6px;overflow:hidden}
+.fig img{max-width:100%;max-height:100%;display:block}
+.cap{font:500 15px Oswald;letter-spacing:.14em;text-transform:uppercase;margin-top:14px;opacity:.75;text-align:center}
+.tag{display:inline-block;font:600 12px Oswald;letter-spacing:.15em;padding:3px 9px;border-radius:3px;margin-left:8px;vertical-align:2px}
+.ok{background:#1E7F4A;color:#F6EFE3}.no{background:#C8402A;color:#F6EFE3}
+.sw{display:flex;gap:14px;margin-top:26px}.sw div{width:110px}.sw i{display:block;height:70px;border-radius:5px;border:2px solid #1E1914}
+.sw b{display:block;font:600 13px Oswald;letter-spacing:.1em;margin-top:8px}.sw span{font-size:12px;opacity:.7}
+ul.n{list-style:none;font-size:18px;line-height:1.5}ul.n li{padding:14px 0;border-top:1px solid rgba(30,25,20,.18);display:flex;gap:18px}
+ul.n li b{font:600 15px Oswald;letter-spacing:.15em;min-width:170px;color:#C8402A;padding-top:3px}
+</style></head><body>
+
+<!-- 1 capa -->
+<section class="pg ve" style="display:flex;align-items:center;gap:60px">
+ <div style="flex:1">
+  <div class="k">Fase 1 · revisão interna · não é pro cliente</div>
+  <h2 style="font-size:120px;color:#F6EFE3;-webkit-text-stroke:0">MORMAÇO</h2>
+  <div style="font:600 30px Oswald;letter-spacing:.3em;margin-top:6px">BAR E PETISCARIA</div>
+  <p class="l" style="margin-top:40px;color:#F6EFE3">Tudo o que saiu do desenho do tatu num lugar só: o esboço, as cores, as variações, as logos e a crítica de design.</p>
+  <div style="font:500 15px Oswald;letter-spacing:.2em;margin-top:50px;opacity:.7">DEZEMBRO 2026</div>
+ </div>
+ <img src="img/mascote_final.png" style="width:640px">
+</section>
+
+<!-- 2 ponto de partida -->
+<section class="pg"><span class="num">01</span>
+ <div class="k">Ponto de partida</div><h2>O desenho escolhido</h2>
+ <p class="l">O esboço em preto e branco é a base de tudo. Nenhuma linha foi redesenhada: só ampliado 4×, limpo, vetorizado e pintado.</p>
+ <div class="row">
+  <div class="fig"><div class="box" style="height:600px;background:#fff"><img src="img/pb.png"></div><div class="cap">Esboço · preto e branco</div></div>
+  <div class="fig"><div class="box" style="height:600px"><img src="img/mascote_final.png"></div><div class="cap">Tatu pintado · cores da crítica</div></div>
+ </div>
+</section>
+
+<!-- 4 variações chapadas -->
+<section class="pg"><span class="num">02</span>
+ <div class="k">Variações de fundo · chapado</div><h2>Quatro fundos da paleta</h2>
+ <p class="l">Primeira rodada de cores vivas. O crítico aprovou só o verde: contraste complementar com o ocre e o terracota.</p>
+ <div class="row" style="gap:22px">
+  <div class="fig"><div class="box"><img src="img/v1_verde.png"></div><div class="cap">Verde <span class="tag ok">aprovado</span></div></div>
+  <div class="fig"><div class="box"><img src="img/v2_tomate.png"></div><div class="cap">Tomate <span class="tag no">vira barro</span></div></div>
+  <div class="fig"><div class="box"><img src="img/v3_manga.png"></div><div class="cap">Manga <span class="tag no">copo some</span></div></div>
+  <div class="fig"><div class="box"><img src="img/v4_petroleo.png"></div><div class="cap">Petróleo <span class="tag no">fora da paleta</span></div></div>
+ </div>
+</section>
+
+<!-- 5 variações realistas -->
+<section class="pg dk"><span class="num">03</span>
+ <div class="k">Variações · realista</div><h2>Com volume e luz</h2>
+ <p class="l">Mesmo traço, sombra de volume vinda de cima-esquerda. Fica como ilustração (cardápio, parede, rótulo). Na logo não: o degradê some pequeno, na impressão e no LED.</p>
+ <div class="row" style="gap:22px">
+  <div class="fig"><div class="box"><img src="img/v1_verde_r.png"></div><div class="cap">Verde</div></div>
+  <div class="fig"><div class="box"><img src="img/v2_tomate_r.png"></div><div class="cap">Tomate</div></div>
+  <div class="fig"><div class="box"><img src="img/v3_manga_r.png"></div><div class="cap">Manga</div></div>
+  <div class="fig"><div class="box"><img src="img/v4_petroleo_r.png"></div><div class="cap">Petróleo</div></div>
+ </div>
+</section>
+
+<!-- 6 principal -->
+<section class="pg" style="display:flex;gap:70px;align-items:center">
+ <span class="num">04</span>
+ <div style="width:520px">
+  <div class="k">Logo · principal</div><h2>Tatu saindo da placa</h2>
+  <p class="l">O pedido original do cliente. O sol verde é o "mormaço" e fecha as hachuras soltas; a placa esconde o corte de baixo do desenho.</p>
+  <ul class="n" style="margin-top:30px;font-size:16px">
+   <li><b>NOME</b>Alfa Slab One, creme com contorno e sombra dura</li>
+   <li><b>APOIO</b>Oswald 600, na fita verde</li>
+   <li><b>ARQUIVO</b>PDF vetorial + PNG 3000 px</li>
+  </ul>
+ </div>
+ <img src="img/A_principal.png" style="height:800px;margin-left:auto">
+</section>
+
+<!-- 7 selo -->
+<section class="pg ve" style="display:flex;gap:70px;align-items:center">
+ <span class="num">05</span>
+ <img src="img/B_selo.png" style="height:820px;border-radius:10px">
+ <div style="width:520px">
+  <div class="k">Logo · selo</div><h2 style="color:#F6EFE3">Tampinha de garrafa</h2>
+  <p class="l" style="color:#F6EFE3">O círculo recorta o tatu inteiro (some a franja e o corte). Copo agora dentro do miolo. Bom pra bolacha de chope, copo, adesivo e redes.</p>
+ </div>
+</section>
+
+<!-- 8 1 cor + horizontal -->
+<section class="pg"><span class="num">06</span>
+ <div class="k">Aplicações</div><h2>1 cor, horizontal e ícones</h2>
+ <div class="row" style="align-items:center;gap:60px">
+  <div class="fig" style="flex:.8"><div class="box" style="height:600px"><img src="img/D_umacor.png"></div><div class="cap">1 cor · carimbo, sacola, gravação</div></div>
+  <div style="flex:1.4;display:flex;flex-direction:column;gap:50px">
+   <div class="fig"><div class="box" style="height:220px"><img src="img/C_horizontal.png"></div><div class="cap">Horizontal · cardápio, cabeçalho</div></div>
+   <div class="fig"><div class="box" style="height:230px"><img src="img/E_icones.png"></div><div class="cap">Ícone (64–256 px) e favicon "Ç" (abaixo de 64 px)</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 crítica -->
+<section class="pg dk"><span class="num">07</span>
+ <div class="k">Crítica de design · resumo</div><h2>O que a crítica decidiu</h2>
+ <ul class="n" style="margin-top:30px;max-width:1300px">
+  <li style="border-color:rgba(246,239,227,.2)"><b style="color:#F2AE1C">CASCO</b>Separar casco terracota da pele ocre. Era o que fazia o tatu parecer gambá ou urso.</li>
+  <li style="border-color:rgba(246,239,227,.2)"><b style="color:#F2AE1C">FUNDO</b>Verde é a base. Manga só como acento, nunca atrás do mascote. Fundo escuro = marrom-tinta, não petróleo.</li>
+  <li style="border-color:rgba(246,239,227,.2)"><b style="color:#F2AE1C">CONTÊINER</b>O tatu nunca solto: sempre sobre disco ou placa, com halo creme, pra fechar a franja e esconder o corte.</li>
+  <li style="border-color:rgba(246,239,227,.2)"><b style="color:#F2AE1C">REALISTA</b>Só ilustração. Na logo, chapado.</li>
+  <li style="border-color:rgba(246,239,227,.2)"><b style="color:#F2AE1C">MÍNIMOS</b>Mascote inteiro 160 px / 35 mm · horizontal 240 px / 30 mm · busto 64 px · abaixo disso, o "Ç".</li>
+  <li style="border-color:rgba(246,239,227,.2)"><b style="color:#F2AE1C">PENDENTE</b>Logo LED da fachada (traço único, 2 cores): falta tipo de LED, medidas e foto da fachada. Converter textos em contorno antes da gráfica.</li>
+ </ul>
+</section>
+</body></html>

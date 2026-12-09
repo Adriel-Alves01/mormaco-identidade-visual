@@ -1,0 +1,2 @@
+C_horizontal 1500 500
+E_icones 1160 480

@@ -1,0 +1,13 @@
+Arquivos abertos da marca Mormaço.
+
+- *-texto-editavel.svg: a logo com o texto vivo, as formas em vetor e o tatu como imagem embutida. Abre no Illustrator, Figma, Inkscape e Corel. Antes de abrir, instalem as fontes da pasta 07 (Alfa Slab One e Oswald), senão o texto aparece em outra letra.
+- camada-*.png: o tatu separado, com fundo transparente, para montar peças novas.
+- Para impressão e fachada usem os PDF, AI e SVG da pasta 04: lá o texto já está convertido em curva.
+
+Cores (HEX):
+  tomate: #F51F12
+  manga: #FFE100
+  bandeira: #1E7F4A
+  creme: #F6EFE3
+  tinta: #1E1914
+  pôr do sol (degradê): #D80C08 → #FF2614 → #FFAA00

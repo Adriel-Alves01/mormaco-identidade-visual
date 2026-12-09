@@ -1,0 +1,28 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#F6B41E; overflow:hidden; font-family:Oswald; color:#1E1914; }
+    #br-padrao { position:absolute; left:0; top:-160px; width:2400px; height:1400px; opacity:.5; }
+    #br-cab { position:absolute; left:150px; top:90px; background:#1E1914; color:#FFF4E0; padding:22px 36px 26px; border-radius:14px; }
+    .br-num { font-size:44px; font-weight:600; color:#F6B41E; line-height:1; }
+    .br-tit { font-size:60px; font-weight:600; line-height:1.05; margin-top:6px; }
+    .br-sub { font-size:30px; margin-top:8px; opacity:.85; }
+    .br-c { position:absolute; border-radius:18px; box-shadow:0 0 0 5px #1E1914, 0 26px 50px #1E191455; }
+  </style>
+  <div id="root" data-composition-id="briefing" data-width="1920" data-height="1080">
+    <img id="br-padrao" src="assets/F_padrao_tropical.jpg" alt="">
+    <div id="br-cab"><div class="br-num">08</div><div class="br-tit">VARIAÇÃO DO BRIEFING</div><div class="br-sub">Amarelo manga 55% · tomate 25% · turquesa 20%</div></div>
+    <img class="br-c" id="br-c1" src="assets/A_briefing.jpg" style="left:150px;top:360px;width:440px" alt="">
+    <img class="br-c" id="br-c2" src="assets/B_selo_briefing.jpg" style="left:660px;top:380px;width:440px" alt="">
+    <img class="br-c" id="br-c3" src="assets/C_sem_mascote.jpg" style="left:1170px;top:400px;width:600px" alt="">
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#br-padrao", { x: 0 }, { x: -480, duration: 7, ease: "none" }, 0);
+    tl.fromTo("#br-cab", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.8)" }, 0.15);
+    tl.fromTo("#br-c1", { y: 80, rotation: -8, scale: 0.6, opacity: 0 }, { y: 0, rotation: -2, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }, 0.6);
+    tl.fromTo("#br-c2", { y: 80, rotation: 8, scale: 0.6, opacity: 0 }, { y: 0, rotation: 2, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }, 1.0);
+    tl.fromTo("#br-c3", { y: 80, rotation: -6, scale: 0.6, opacity: 0 }, { y: 0, rotation: -1.5, scale: 1, opacity: 1, duration: 0.55, ease: "back.out(1.6)" }, 1.4);
+    tl.to("#br-cab, .br-c", { scale: 0.3, opacity: 0, duration: 0.3, stagger: 0.05, ease: "power3.in" }, 6.4);
+    window.__timelines["briefing"] = tl;
+  </script>
+</template>

@@ -1,0 +1,12 @@
+A_principal 1000 1100
+A_verde 1000 1100
+B_selo 1000 1000
+C_horizontal 1500 500
+D_umacor 1000 1100
+E_icones 1160 480
+A_viva 1000 1100
+A_amarela 1000 1100
+A_amarela_fundo_verde 1000 1100
+B_viva 1000 1000
+B_amarela 1000 1000
+B_amarela_anel_vermelho 1000 1000

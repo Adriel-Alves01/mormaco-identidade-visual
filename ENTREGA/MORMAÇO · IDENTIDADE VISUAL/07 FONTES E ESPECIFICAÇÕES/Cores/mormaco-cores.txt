@@ -1,0 +1,9 @@
+MORMAÇO · CORES OFICIAIS
+
+Creme            HEX #F6EFE3   RGB 246 239 227   CMYK 0 3 8 4   (40% de uso)
+Tomate           HEX #F51F12   RGB 245 31 18   CMYK 0 87 93 4   (25% de uso)
+Manga            HEX #FFE100   RGB 255 225 0   CMYK 0 12 100 0   (15% de uso)
+Verde Bandeira   HEX #1E7F4A   RGB 30 127 74   CMYK 76 0 42 50   (10% de uso)
+Tinta            HEX #1E1914   RGB 30 25 20   CMYK 0 17 33 88   (10% de uso)
+
+Fontes: Alfa Slab One (nome e títulos) · Oswald (apoio, textos, preços).

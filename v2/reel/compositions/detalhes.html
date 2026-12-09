@@ -1,0 +1,48 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; color:#1E1914; }
+    #dt-cam { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; }
+    #dt-img { position:absolute; left:120px; top:360px; width:840px; height:924px; border-radius:24px; }
+    #dt-grade { position:absolute; left:120px; top:360px; width:840px; height:924px; overflow:hidden; border-radius:24px; }
+    .dt-h { position:absolute; left:0; width:840px; height:2px; background:#FFFFFF; opacity:.55; transform-origin:0 0; }
+    .dt-v { position:absolute; top:0; width:2px; height:924px; background:#FFFFFF; opacity:.55; transform-origin:0 0; }
+    .dt-call { position:absolute; left:0; right:0; top:1110px; text-align:center; }
+    .dt-call b { display:inline-block; background:#F2AE1C; padding:14px 44px; border-radius:60px; font-size:44px; font-weight:700; }
+    .dt-call div { margin:14px auto 0; width:max-content; background:#15110E; color:#F6EFE3; padding:8px 28px; border-radius:40px; font-size:32px; }
+    #dt-pill { position:absolute; left:290px; width:500px; top:250px; text-align:center; padding:14px 0; background:#15110E; border:3px solid #F2AE1C; border-radius:60px; font-size:40px; font-weight:600; color:#F2AE1C; }
+  </style>
+  <div id="root" data-composition-id="detalhes" data-width="1080" data-height="1920">
+    <div id="dt-cam">
+      <img id="dt-img" src="assets/A_por_do_sol.jpg" alt="">
+      <div id="dt-grade">
+        <div class="dt-h" style="top:84px"></div><div class="dt-h" style="top:168px"></div><div class="dt-h" style="top:252px"></div><div class="dt-h" style="top:336px"></div><div class="dt-h" style="top:420px"></div><div class="dt-h" style="top:504px"></div><div class="dt-h" style="top:588px"></div><div class="dt-h" style="top:672px"></div><div class="dt-h" style="top:756px"></div><div class="dt-h" style="top:840px"></div>
+        <div class="dt-v" style="left:84px"></div><div class="dt-v" style="left:168px"></div><div class="dt-v" style="left:252px"></div><div class="dt-v" style="left:336px"></div><div class="dt-v" style="left:420px"></div><div class="dt-v" style="left:504px"></div><div class="dt-v" style="left:588px"></div><div class="dt-v" style="left:672px"></div><div class="dt-v" style="left:756px"></div>
+      </div>
+    </div>
+    <div id="dt-pill">os detalhes</div>
+    <div class="dt-call" id="dt-c1"><b>o chapéu</b><div>estilo panamá</div></div>
+    <div class="dt-call" id="dt-c2"><b>o chope</b><div>sempre gelado</div></div>
+    <div class="dt-call" id="dt-c3"><b>o sol</b><div>o mormaço</div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // ponto (fx, fy) na arte de 1000x1100 -> centro do quadro
+    const foco = (fx, fy, s) => ({ scale: s, x: 540 - s * (120 + fx * 0.84), y: 760 - s * (360 + fy * 0.84) });
+    tl.fromTo("#dt-pill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.1);
+    tl.fromTo("#dt-img", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 0);
+    tl.fromTo(".dt-h", { scaleX: 0 }, { scaleX: 1, duration: 0.4, stagger: 0.03, ease: "power3.out" }, 0.2);
+    tl.fromTo(".dt-v", { scaleY: 0 }, { scaleY: 1, duration: 0.4, stagger: 0.03, ease: "power3.out" }, 0.25);
+    tl.to("#dt-grade", { opacity: 0, duration: 0.3 }, 0.95);
+    tl.fromTo("#dt-cam", { scale: 1, x: 0, y: 0 }, { ...foco(470, 230, 2.4), duration: 0.55, ease: "power3.inOut" }, 0.9);
+    tl.fromTo("#dt-c1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 1.15);
+    tl.to("#dt-c1", { opacity: 0, duration: 0.15 }, 2.45);
+    tl.to("#dt-cam", { ...foco(740, 420, 2.6), duration: 0.5, ease: "power3.inOut" }, 2.45);
+    tl.fromTo("#dt-c2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 2.7);
+    tl.to("#dt-c2", { opacity: 0, duration: 0.15 }, 4.0);
+    tl.to("#dt-cam", { ...foco(180, 545, 2.5), duration: 0.5, ease: "power3.inOut" }, 4.0);
+    tl.fromTo("#dt-c3", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 4.25);
+    tl.to("#dt-c3, #dt-pill", { opacity: 0, duration: 0.2 }, 5.55);
+    tl.to("#dt-cam", { scale: 1, x: 0, y: 0, duration: 0.5, ease: "power3.inOut" }, 5.3);
+    window.__timelines["detalhes"] = tl;
+  </script>
+</template>

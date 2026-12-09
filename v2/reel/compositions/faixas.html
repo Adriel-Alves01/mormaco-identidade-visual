@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+    #fx-gira { position:absolute; left:-760px; top:-340px; width:2600px; height:2600px; transform:rotate(-35deg); }
+    .fx-b { position:absolute; left:0; width:2600px; height:520px; }
+  </style>
+  <div id="root" data-composition-id="faixas" data-width="1080" data-height="1920">
+    <div id="fx-gira">
+      <div class="fx-b" style="top:0;background:#F6EFE3"></div>
+      <div class="fx-b" style="top:520px;background:#C8402A"></div>
+      <div class="fx-b" style="top:1040px;background:#F2AE1C"></div>
+      <div class="fx-b" style="top:1560px;background:#1E7F4A"></div>
+      <div class="fx-b" style="top:2080px;background:#1E1914"></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.set(".fx-b", { xPercent: -101 }, 0);
+    [3.4, 14.2, 29.4, 36.0].forEach(T => {
+      tl.fromTo(".fx-b", { xPercent: -101 }, { xPercent: 0, duration: 0.3, stagger: 0.035, ease: "power3.in", immediateRender: false }, T - 0.44);
+      tl.fromTo(".fx-b", { xPercent: 0 }, { xPercent: 101, duration: 0.3, stagger: 0.035, ease: "power3.out", immediateRender: false }, T);
+    });
+    window.__timelines["faixas"] = tl;
+  </script>
+</template>

@@ -1,0 +1,53 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; color:#1E1914; }
+    #pe-painel { position:absolute; inset:0; background:#F2AE1C; }
+    #pe-cab { position:absolute; left:0; right:0; top:250px; text-align:center; font-size:32px; font-weight:600; letter-spacing:2px; }
+    #pe-cab span { opacity:.45; letter-spacing:6px; }
+    .pe-pal { position:absolute; left:0; right:0; top:320px; height:150px; overflow:hidden; text-align:center; }
+    .pe-pal b { display:block; font-family:"Archivo Black"; font-weight:400; font-size:100px; line-height:150px; }
+    .pe-sub { position:absolute; left:0; right:0; top:475px; text-align:center; font-size:36px; opacity:.75; }
+    #pe-bob { position:absolute; left:230px; top:560px; width:620px; transform-origin:50% 90%; }
+    #pe-tatu { width:620px; }
+    #pe-pontos { position:absolute; left:0; right:0; top:1220px; display:flex; justify-content:center; gap:16px; }
+    .pe-p { width:18px; height:18px; border-radius:10px; background:#1E1914; opacity:.3; }
+    #pe-pill { position:absolute; left:315px; width:450px; top:1258px; text-align:center; padding:10px 0; border:3px solid #1E1914; border-radius:60px; font-size:32px; font-weight:600; }
+  </style>
+  <div id="root" data-composition-id="persona" data-width="1080" data-height="1920">
+    <div id="pe-painel">
+      <div id="pe-cab">a personalidade <span>· · · ·</span></div>
+      <div class="pe-pal" id="pe-w1"><b>descontraído</b></div>
+      <div class="pe-pal" id="pe-w2"><b>brasileiro</b></div>
+      <div class="pe-pal" id="pe-w3"><b>de boteco</b></div>
+      <div class="pe-sub" id="pe-s1">panamá e óculos escuros</div>
+      <div class="pe-sub" id="pe-s2">o tatu do sertão</div>
+      <div class="pe-sub" id="pe-s3">chope gelado na mão</div>
+      <div id="pe-bob"><img id="pe-tatu" src="assets/tatu_logo.png" alt=""></div>
+      <div id="pe-pontos"><div class="pe-p"></div><div class="pe-p"></div><div class="pe-p"></div></div>
+      <div id="pe-pill">mascote · tatu</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pe-painel", { yPercent: 100 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0);
+    tl.fromTo("#pe-cab", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.35);
+    tl.fromTo("#pe-tatu", { y: 300, opacity: 0, rotation: -8 }, { y: 0, opacity: 1, rotation: 0, duration: 0.7, ease: "back.out(1.4)" }, 0.3);
+    tl.fromTo("#pe-bob", { rotation: 0 }, { rotation: 3, duration: 0.85, ease: "sine.inOut", yoyo: true, repeat: 5 }, 1.0);
+    tl.fromTo("#pe-pill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.7);
+    const ts = [0.55, 2.45, 4.35];
+    gsap.set("#pe-w2 b, #pe-w3 b", { yPercent: 100 });
+    gsap.set("#pe-s2, #pe-s3", { opacity: 0 });
+    ts.forEach((t, i) => {
+      const w = "#pe-w" + (i + 1) + " b", s = "#pe-s" + (i + 1), p = ".pe-p:nth-child(" + (i + 1) + ")";
+      tl.fromTo(w, { yPercent: 100 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, t);
+      tl.fromTo(s, { opacity: 0, y: 20 }, { opacity: 0.75, y: 0, duration: 0.3, ease: "power3.out" }, t + 0.1);
+      tl.fromTo(p, { opacity: 0.3, scaleX: 1 }, { opacity: 1, scaleX: 2.6, duration: 0.3, ease: "power3.out" }, t);
+      if (i < 2) {
+        tl.to(w, { yPercent: -100, duration: 0.3, ease: "power3.in" }, ts[i + 1] - 0.25);
+        tl.to(s, { opacity: 0, duration: 0.2 }, ts[i + 1] - 0.2);
+        tl.to(p, { opacity: 0.3, scaleX: 1, duration: 0.3 }, ts[i + 1]);
+      }
+    });
+    window.__timelines["persona"] = tl;
+  </script>
+</template>

@@ -1,0 +1,3 @@
+A_calango_sol 1000 1100
+A_calango_verde 1000 1100
+B_calango_selo 1000 1000

@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; overflow:hidden; font-family:Oswald; }
+    .cr-barra { position:absolute; top:0; width:384px; height:1080px; }
+    .cr-txt { position:absolute; left:48px; bottom:120px; }
+    .cr-nome { font-size:52px; font-weight:600; letter-spacing:2px; }
+    .cr-hex { font-size:30px; letter-spacing:4px; opacity:.8; margin-top:6px; }
+    #cr-cab { position:absolute; left:48px; top:120px; color:#F6EFE3; }
+    .cr-num { font-size:150px; font-weight:600; line-height:1; color:#F2AE1C; }
+    .cr-tit { font-size:84px; font-weight:600; line-height:1; margin-top:14px; }
+  </style>
+  <div id="root" data-composition-id="cores" data-width="1920" data-height="1080">
+    <div class="cr-barra" style="left:0;background:#1E1914;color:#F6EFE3"><div id="cr-cab"><div class="cr-num">04</div><div class="cr-tit">CORES</div></div><div class="cr-txt"><div class="cr-nome">TINTA</div><div class="cr-hex">#1E1914</div></div></div>
+    <div class="cr-barra" style="left:384px;background:#C8402A;color:#F6EFE3"><div class="cr-txt"><div class="cr-nome">TOMATE</div><div class="cr-hex">#C8402A</div></div></div>
+    <div class="cr-barra" style="left:768px;background:#F2AE1C;color:#1E1914"><div class="cr-txt"><div class="cr-nome">MANGA</div><div class="cr-hex">#F2AE1C</div></div></div>
+    <div class="cr-barra" style="left:1152px;background:#1E7F4A;color:#F6EFE3"><div class="cr-txt"><div class="cr-nome">VERDE</div><div class="cr-hex">#1E7F4A</div></div></div>
+    <div class="cr-barra" style="left:1536px;background:#F6EFE3;color:#1E1914;box-shadow:inset 3px 0 0 #1E191422"><div class="cr-txt"><div class="cr-nome">CREME</div><div class="cr-hex">#F6EFE3</div></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".cr-barra", { yPercent: 100 }, { yPercent: 0, duration: 0.7, stagger: 0.09, ease: "expo.out" }, 0);
+    tl.fromTo("#cr-cab > div", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power4.out" }, 0.5);
+    tl.fromTo(".cr-txt", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power3.out" }, 0.7);
+    tl.to(".cr-barra", { yPercent: -100, duration: 0.45, stagger: 0.06, ease: "power3.in" }, 4.3);
+    window.__timelines["cores"] = tl;
+  </script>
+</template>

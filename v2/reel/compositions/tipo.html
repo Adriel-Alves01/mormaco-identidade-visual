@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; color:#F6EFE3; }
+    #tp-pill { position:absolute; left:290px; width:500px; top:250px; text-align:center; padding:14px 0; border:3px solid #F2AE1C; border-radius:60px; font-size:40px; font-weight:600; color:#F2AE1C; }
+    #tp-nome { position:absolute; left:40px; top:-260px; width:1000px; height:1100px; }
+    #tp-nome img { position:absolute; left:0; top:0; width:1000px; height:1100px; }
+    #tp-rot { position:absolute; left:0; right:0; top:660px; text-align:center; font-size:32px; color:#F6EFE3a0; }
+    #tp-rot b { color:#F2AE1C; font-weight:600; }
+    .tp-fila { position:absolute; left:0; white-space:nowrap; font-family:Oswald; font-weight:600; }
+    #tp-f1 { top:770px; font-size:150px; color:#F2AE1C; }
+    #tp-f2 { top:960px; font-size:150px; color:#F6EFE3; opacity:.25; }
+    #tp-f3 { top:1150px; font-size:100px; color:#C8402A; letter-spacing:12px; }
+  </style>
+  <div id="root" data-composition-id="tipo" data-width="1080" data-height="1920">
+    <div id="tp-pill">a tipografia</div>
+    <div id="tp-nome">
+      <img class="tp-l" src="assets/letra0.png" alt=""><img class="tp-l" src="assets/letra1.png" alt=""><img class="tp-l" src="assets/letra2.png" alt=""><img class="tp-l" src="assets/letra3.png" alt=""><img class="tp-l" src="assets/letra4.png" alt=""><img class="tp-l" src="assets/letra5.png" alt=""><img class="tp-l" src="assets/letra6.png" alt="">
+    </div>
+    <div id="tp-rot"><b>Alfa Slab One</b> no nome · <b>Oswald</b> no apoio</div>
+    <div class="tp-fila" id="tp-f1">ABCDEFGHIJKLMNOPQRSTUVWXYZ</div>
+    <div class="tp-fila" id="tp-f2">abcdefghijklmnopqrstuvwxyz 0123456789</div>
+    <div class="tp-fila" id="tp-f3">BAR E PETISCARIA · BAR E PETISCARIA</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#tp-pill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.05);
+    tl.fromTo(".tp-l", { y: -160, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.06, ease: "back.out(1.8)" }, 0.1);
+    tl.fromTo("#tp-rot", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.55);
+    tl.fromTo("#tp-f1", { x: 60 }, { x: -1100, duration: 3.2, ease: "none" }, 0);
+    tl.fromTo("#tp-f2", { x: -1500 }, { x: -200, duration: 3.2, ease: "none" }, 0);
+    tl.fromTo("#tp-f3", { x: 0 }, { x: -900, duration: 3.2, ease: "none" }, 0);
+    tl.fromTo(".tp-fila", { opacity: 0 }, { opacity: (i) => [1, 0.25, 1][i], duration: 0.3, stagger: 0.1 }, 0.4);
+    window.__timelines["tipo"] = tl;
+  </script>
+</template>

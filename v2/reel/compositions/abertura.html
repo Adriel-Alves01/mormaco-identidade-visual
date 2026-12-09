@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; color:#F6EFE3; }
+    #ab-grade { position:absolute; left:60px; top:70px; width:960px; height:1780px; }
+    .ab-q { position:absolute; width:140px; height:140px; border-radius:10px; }
+    #ab-nome { position:absolute; left:40px; top:60px; width:1000px; height:1100px; }
+    #ab-nome img { position:absolute; left:0; top:0; width:1000px; height:1100px; }
+    #ab-rot { position:absolute; left:0; right:0; top:1000px; text-align:center; font-size:32px; letter-spacing:10px; color:#F2AE1C; }
+  </style>
+  <div id="root" data-composition-id="abertura" data-width="1080" data-height="1920">
+    <div id="ab-grade"></div>
+    <div id="ab-nome">
+      <img class="ab-l" src="assets/letra0.png" alt=""><img class="ab-l" src="assets/letra1.png" alt=""><img class="ab-l" src="assets/letra2.png" alt=""><img class="ab-l" src="assets/letra3.png" alt=""><img class="ab-l" src="assets/letra4.png" alt=""><img class="ab-l" src="assets/letra5.png" alt=""><img class="ab-l" src="assets/letra6.png" alt="">
+    </div>
+    <div id="ab-rot">IDENTIDADE VISUAL</div>
+  </div>
+  <script>
+    (function () {
+      const grade = document.getElementById("ab-grade");
+      const cores = ["#F2AE1C", "#F2AE1C", "#C8402A", "#F6EFE3", "#1E7F4A"];
+      let s = 7;
+      const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+      const qs = [];
+      for (let r = 0; r < 11; r++) for (let c = 0; c < 6; c++) {
+        const q = document.createElement("div");
+        q.className = "ab-q";
+        q.style.left = c * 164 + "px"; q.style.top = r * 164 + "px";
+        q.style.background = cores[Math.floor(rnd() * cores.length)];
+        q.dataset.xadrez = (r + c) % 2;
+        q.dataset.t = rnd();
+        grade.appendChild(q); qs.push(q);
+      }
+      const tl = gsap.timeline({ paused: true });
+      qs.forEach(q => {
+        const t = +q.dataset.t;
+        tl.fromTo(q, { scale: 0.55, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(2)" }, 0.05 + t * 1.0);
+        tl.to(q, { opacity: q.dataset.xadrez === "1" ? 0.12 : 1, duration: 0.08 }, 1.2 + t * 0.15);
+        tl.to(q, { opacity: q.dataset.xadrez === "1" ? 1 : 0.12, duration: 0.08 }, 1.5 + t * 0.15);
+        tl.to(q, { scale: 0, opacity: 0, duration: 0.25, ease: "power3.in" }, 1.8 + t * 0.3);
+      });
+      tl.fromTo(".ab-l", { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.07, ease: "back.out(1.8)" }, 2.0);
+      tl.fromTo("#ab-rot", { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 1.95);
+      window.__timelines["abertura"] = tl;
+    })();
+  </script>
+</template>

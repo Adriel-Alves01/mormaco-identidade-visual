@@ -1,0 +1,26 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; }
+    #pl-pill { position:absolute; left:290px; width:500px; top:250px; text-align:center; padding:14px 0; border:3px solid #F2AE1C; border-radius:60px; font-size:40px; font-weight:600; color:#F2AE1C; }
+    .pl-b { position:absolute; top:360px; width:172px; height:950px; border-radius:24px; overflow:hidden; }
+    .pl-t { position:absolute; left:56px; bottom:40px; width:1000px; transform:rotate(-90deg); transform-origin:0 100%; white-space:nowrap; }
+    .pl-t b { font-size:52px; font-weight:800; margin-right:22px; }
+    .pl-t span { font-size:32px; opacity:.75; }
+  </style>
+  <div id="root" data-composition-id="paleta" data-width="1080" data-height="1920">
+    <div id="pl-pill">as cores</div>
+    <div class="pl-b" style="left:70px;background:#F2AE1C;color:#1E1914"><div class="pl-t"><b>manga</b><span>#F2AE1C</span></div></div>
+    <div class="pl-b" style="left:262px;background:#C8402A;color:#F6EFE3"><div class="pl-t"><b>tomate</b><span>#C8402A</span></div></div>
+    <div class="pl-b" style="left:454px;background:#1E7F4A;color:#F6EFE3"><div class="pl-t"><b>verde</b><span>#1E7F4A</span></div></div>
+    <div class="pl-b" style="left:646px;background:#F6EFE3;color:#1E1914"><div class="pl-t"><b>creme</b><span>#F6EFE3</span></div></div>
+    <div class="pl-b" style="left:838px;background:#1E1914;color:#F6EFE3;box-shadow:inset 0 0 0 3px #F6EFE330"><div class="pl-t"><b>tinta</b><span>#1E1914</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pl-pill", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 0.05);
+    tl.fromTo(".pl-b", { yPercent: 120 }, { yPercent: 0, duration: 0.6, stagger: 0.08, ease: "expo.out" }, 0.1);
+    tl.fromTo(".pl-t", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.08, ease: "power3.out" }, 0.55);
+    tl.to(".pl-b", { y: (i) => [0, -30, 15, -20, 10][i], duration: 1.2, stagger: 0.05, ease: "sine.inOut" }, 1.4);
+    window.__timelines["paleta"] = tl;
+  </script>
+</template>

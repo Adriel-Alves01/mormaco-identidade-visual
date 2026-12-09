@@ -1,0 +1,87 @@
+CR,TO,VE,MA,TI='#F6EFE3','#C8402A','#1E7F4A','#F2AE1C','#1E1914'
+def cmyk(h):
+    r,g,b=[int(h[i:i+2],16)/255 for i in (1,3,5)]; k=1-max(r,g,b)
+    if k==1: return '0 0 0 100'
+    return ' '.join(str(round(100*v)) for v in ((1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k))
+def rgb(h): return ' '.join(str(int(h[i:i+2],16)) for i in (1,3,5))
+G='#2a7de1'  # cor das guias
+def page(n,titulo,corpo,sub=''):
+    return f'<section><header><span class="n">{n:02d}</span><h2>{titulo}</h2><span class="m">MORMAÇO · ESTRUTURA DA MARCA · CALANGO</span></header>{f"<p class=sub>{sub}</p>" if sub else ""}<div class="c">{corpo}</div></section>'
+def lab(x,y,t,a='start',c=G,s=30): return f'<text x="{x}" y="{y}" text-anchor="{a}" font-family="Oswald" font-weight="500" font-size="{s}" fill="{c}">{t}</text>'
+P=[]
+# capa
+P.append(f'''<section class="capa"><div><p class="k">ESTRUTURA DA MARCA · OPÇÃO CALANGO</p><h1>MORMAÇO</h1><p class="b">BAR E PETISCARIA</p>
+<p class="t">O calango de chapéu de palha, óculos escuros e regata, brindando com o chope, no mesmo sistema da V2: placa vermelha, sol de fim de tarde, selo de tampinha. Grid, proporções, cores, versões e a variação com cores mais vivas.</p></div><img src="img/A_principal.png"></section>''')
+# processo
+P.append(page(1,'Processo',f'''<div class="proc">
+<figure><img src="img/calango_cadeira.png"><figcaption><b>1. Personagem</b>O calango dos conceitos de logo, na cadeira de plástico com o chope.</figcaption></figure><i>→</i>
+<figure><img src="img/calango_busto.png"><figcaption><b>2. Busto</b>O recorte que vai na marca: chapéu, óculos, regata e o copo erguido.</figcaption></figure><i>→</i>
+<figure><img src="img/A_principal.png"><figcaption><b>3. Marca</b>O calango sai da placa, com o sol de fim de tarde atrás e nome em letra grossa de boteco.</figcaption></figure><i>→</i>
+<figure><img src="img/B_selo.png"><figcaption><b>4. Sistema</b>Selo de tampinha, versão horizontal, 1 cor, ícone e peças.</figcaption></figure></div>'''))
+# construcao principal
+g=f'''<svg viewBox="-330 0 1340 1080" style="height:100%;width:auto;flex:0 0 auto"><image href="img/A_principal.png" width="1000" height="1100"/>
+<g fill="none" stroke="{G}" stroke-width="2.5">
+<circle cx="500" cy="640" r="390" stroke-dasharray="10 8"/><line x1="500" y1="200" x2="500" y2="1060"/>
+<rect x="30" y="640" width="940" height="280"/><line x1="-20" y1="830" x2="1000" y2="830"/><line x1="0" y1="725" x2="1000" y2="725" stroke-dasharray="4 6"/>
+<rect x="120" y="900" width="760" height="90"/><line x1="200" y1="0" x2="200" y2="640" stroke-dasharray="4 6"/><line x1="800" y1="0" x2="800" y2="640" stroke-dasharray="4 6"/></g>
+{lab(895,280,'círculo do sol r 390','end')}{lab(510,1075,'eixo central')}{lab(-20,840,'linha de base','end')}{lab(-20,735,'altura das maiúsculas','end')}
+{lab(795,60,'calango: 60% da largura','end')}{lab(-20,955,'faixa 760 × 90','end')}{lab(-20,660,'placa 940 × 280','end')}</svg>'''
+P.append(page(2,'Construção · logo principal',f'''<div class="split">{g}<div class="txt">
+<h3>Tudo nasce do centro</h3><p>A logo é simétrica num eixo vertical. O círculo do sol tem raio 390 com centro na linha superior da placa, por isso o calango parece estar saindo de trás dela.</p>
+<h3>Proporções</h3><ul><li>Placa: 940 × 280, cantos chanfrados de 30</li><li>Calango: 600 de largura (60% da área), 18% da altura escondida atrás da placa</li><li>"MORMAÇO": corpo 150, maiúsculas com 105 de altura</li><li>Faixa verde: 760 × 90, pontas em V de 30</li><li>Contorno: 8 a 10 na cor tinta</li></ul>
+<p class="nota">Medidas na grade de 1000 × 1100 do arquivo vetorial. Em qualquer tamanho, as proporções se mantêm.</p></div></div>'''))
+# construcao selo
+c=[(495,'tampinha: 21 dentes, r 470–495'),(458,'anel vermelho r 458'),(402,'texto superior em arco r 402'),(355,'filete creme'),(350,'miolo verde r 350')]
+gs=''.join(f'<circle cx="500" cy="500" r="{r}" stroke-dasharray="{"10 8" if i%2 else "0"}"/>' for i,(r,_) in enumerate(c))
+ls=''.join(lab(1020,120+i*56,t,s=34) for i,(r,t) in enumerate(c))
+ls+=''.join(f'<line x1="{500+r*0.707:.0f}" y1="{500-r*0.707:.0f}" x2="1015" y2="{110+i*56}" stroke="{G}" stroke-width="1.5"/>' for i,(r,_) in enumerate(c))
+P.append(page(3,'Construção · selo',f'''<div class="split"><svg viewBox="0 0 1560 1000" style="width:860px;height:auto;flex:0 0 auto"><image href="img/B_selo.png" width="1000" height="1000"/><g fill="none" stroke="{G}" stroke-width="2.5">{gs}<line x1="500" y1="0" x2="500" y2="1000"/><line x1="0" y1="500" x2="1000" y2="500"/></g>{ls}</svg>
+<div class="txt"><h3>Cinco círculos</h3><p>O selo é feito de círculos concêntricos. A borda de tampinha lembra a garrafa e é desenhada só com geometria, por isso funciona em qualquer tamanho.</p><p>O calango fica todo dentro do miolo verde. O copo não atravessa o anel.</p><p class="nota">Uso: carimbo, bolacha, adesivo, placa redonda da fachada e redes.</p></div></div>'''))
+# area de protecao
+P.append(page(4,'Área de proteção e tamanho mínimo',f'''<div class="split"><svg viewBox="-200 -110 1400 1320" class="big"><rect x="-200" y="-110" width="1400" height="1320" fill="#fff"/>
+<rect x="-110" y="-20" width="1220" height="1140" fill="{G}" opacity=".08" stroke="{G}" stroke-dasharray="10 8" stroke-width="3"/><image href="img/A_principal.png" width="1000" height="1100"/>
+<rect x="-110" y="500" width="110" height="105" fill="{G}" opacity=".35"/>{lab(-55,490,'X','middle',G,40)}
+<rect x="1000" y="500" width="110" height="105" fill="{G}" opacity=".35"/>{lab(1055,490,'X','middle',G,40)}</svg>
+<div class="txt"><h3>Respiro = X</h3><p><b>X</b> é a altura das maiúsculas de "MORMAÇO". Nenhum texto, foto ou borda entra nesse espaço em volta da logo.</p>
+<h3>Tamanho mínimo</h3><table><tr><td>Logo principal</td><td>3 cm · 120 px</td></tr><tr><td>Selo</td><td>2,5 cm · 100 px</td></tr><tr><td>Horizontal</td><td>4 cm de largura · 160 px</td></tr><tr><td>Ícone "Ç"</td><td>16 px</td></tr></table>
+<p class="nota">Abaixo disso o traço do calango fecha. Use o selo ou o ícone.</p></div></div>'''))
+# cores
+cores=[('Tomate',TO,'placa, sol, anel'),('Bandeira',VE,'faixa, fundo'),('Manga',MA,'faixas do sol, chope'),('Creme',CR,'fundo, letra clara'),('Tinta',TI,'contorno e texto')]
+mas=[('Escamas','#29947D'),('Barriga','#D9CD9B'),('Chapéu','#D9AE6C'),('Regata','#F9F3EC')]
+cc=''.join(f'<div class="cor"><div class="sw" style="background:{h};{"border:2px solid #0002" if h==CR else ""}"></div><b>{n}</b><span>{h}</span><span>RGB {rgb(h)}</span><span>CMYK {cmyk(h)}</span><em>{u}</em></div>' for n,h,u in cores)
+mm=''.join(f'<div class="cm"><div style="background:{h}"></div><b>{n}</b><span>{h}</span></div>' for n,h in mas)
+P.append(page(5,'Cores',f'''<div class="cores">{cc}</div><h3 style="margin-top:40px">Cores do mascote <small>(só no calango)</small></h3><div class="cms">{mm}</div>
+<p class="nota">Proporção de uso: creme e verde predominam, tomate marca, manga só pontua. CMYK aproximado: confirmar com prova de cor da gráfica.</p>'''))
+# versoes
+P.append(page(6,'Versões da marca',f'''<div class="vers"><figure><img src="img/A_principal.png"><figcaption>Principal</figcaption></figure><figure><img src="img/B_selo.png"><figcaption>Selo</figcaption></figure><figure><img src="img/D_umacor.png"><figcaption>1 cor</figcaption></figure></div>
+<div class="vers2"><figure><img src="img/C_horizontal.png"><figcaption>Horizontal</figcaption></figure><figure><img src="img/E_icones.png"><figcaption>Ícone e favicon</figcaption></figure></div>'''))
+VV=[('#E3311D','Tomate vivo'),('#00924A','Bandeira viva'),('#FFB703','Manga viva'),('#FFF5E1','Creme'),(TI,'Tinta')]
+vv=''.join(f'<div class="cm"><div style="background:{h}"></div><b>{n}</b><span>{h}</span></div>' for h,n in VV)
+P.append(f'''<section class="capa var"><div><p class="k">VARIAÇÃO</p><h1>CALANGO</h1><p class="b">CORES MAIS VIVAS</p><p class="t">A mesma logo e o mesmo selo, com a mesma construção e o mesmo desenho. Mudam só as cores: mais saturadas e mais fortes, e uma versão alternativa com o círculo em amarelo.</p></div><img src="img/A_viva.png"></section>''')
+P.append(page(7,'Variação calango · logo principal',f'''<div class="vers v3"><figure><img src="img/A_viva.png"><figcaption><b>Viva</b>Verde, vermelho e amarelo mais fortes</figcaption></figure><figure><img src="img/A_amarela.png"><figcaption><b>Círculo amarelo</b>Amarelo atrás, faixa verde amarrando</figcaption></figure><figure><img src="img/A_amarela_fundo_verde.png"><figcaption><b>Amarelo sobre verde</b>Para fundo de parede, camiseta e redes</figcaption></figure></div>'''))
+P.append(page(8,'Variação calango · círculo verde',f'''<div class="split"><img src="img/A_verde.png" style="width:640px;height:auto;align-self:flex-start;border:3px solid {TI}">
+<div class="txt"><h3>O círculo verde</h3><p>A mesma logo principal, com o mesmo calango, a mesma placa vermelha e a mesma faixa verde.</p><p>Muda só o círculo de trás: em vez do pôr do sol, um verde bandeira chapado. Fica mais calma e mais fácil de reproduzir, boa para bordado, carimbo, impressão barata e fundos muito coloridos.</p><p class="nota">As variações de cor das páginas 7 e 9 partem dela.</p></div></div>'''))
+P.append(page(9,'Variação calango · selo',f'''<div class="vers v3"><figure><img src="img/B_viva.png"><figcaption><b>Viva</b>Anel vermelho, miolo verde</figcaption></figure><figure><img src="img/B_amarela.png"><figcaption><b>Miolo amarelo</b>Anel verde, estrelas amarelas</figcaption></figure><figure><img src="img/B_amarela_anel_vermelho.png"><figcaption><b>Amarelo e vermelho</b>Sobre fundo verde</figcaption></figure></div>
+<h3 style="margin-top:18px">Paleta viva</h3><div class="cms">{vv}</div>'''))
+P.append(page(10,'O calango inteiro',f'''<div class="cal"><figure class="alto"><img src="img/calango_cadeira.png"><figcaption><b>Na cadeira de plástico</b>O calango inteiro, para fachada, cardápio e pôster.</figcaption></figure>
+<div class="cald"><figure><img src="img/calango_esparramado.png"><figcaption><b>Esparramado</b>Deitado com o chope pendurado. Fica bem em faixa, topo de cardápio e testeira.</figcaption></figure>
+<div class="calr"><figure><img src="img/calango_busto.png"><figcaption><b>Busto brindando</b>O mesmo da logo e do selo.</figcaption></figure><figure><img src="img/calango_cabeca.png"><figcaption><b>Cabeça</b>Para ícone pequeno e carimbo.</figcaption></figure></div></div></div>'''))
+css_fx='.cal{display:flex;gap:30px;height:100%}.cal figure{margin:0;display:flex;flex-direction:column;min-height:0}.cal img{flex:1;min-height:0;width:100%;object-fit:contain;background:#efe7d9;border:3px solid #1E1914;padding:14px}.alto{flex:0 0 30%}.cald{flex:1;display:flex;flex-direction:column;gap:20px}.cald>figure{flex:0 0 36%}.calr{flex:1;display:flex;gap:20px;min-height:0}.calr figure{flex:1}'
+css=f'''@page{{size:1600px 1000px;margin:0}}*{{box-sizing:border-box}}body{{margin:0;background:#ddd;font-family:Oswald;color:{TI}}}
+section+section{{break-before:page}}section{{width:1600px;height:1000px;background:{CR};padding:60px 80px;position:relative;overflow:hidden;display:flex;flex-direction:column}}
+header{{display:flex;align-items:baseline;gap:20px;border-bottom:3px solid {TI};padding-bottom:14px;margin-bottom:24px}}header .n{{font-family:'Alfa Slab One';color:{TO};font-size:34px}}header h2{{font-family:'Alfa Slab One';font-size:40px;margin:0;font-weight:400}}header .m{{margin-left:auto;letter-spacing:4px;font-size:15px;color:#6b5f52}}
+.c{{flex:1;min-height:0}}h3{{font-family:'Alfa Slab One';font-weight:400;color:{TO};font-size:26px;margin:0 0 8px}}p,li,td{{font-size:21px;line-height:1.4;font-weight:500}}.nota{{color:#6b5f52;font-size:17px;margin-top:14px}}
+.capa{{background:{VE};flex-direction:row;align-items:center;gap:40px}}.capa .k{{color:{MA};letter-spacing:6px;font-size:20px}}.capa h1{{font-family:'Alfa Slab One';font-weight:400;color:{CR};font-size:104px;margin:0;line-height:1}}.capa .b{{color:{CR};letter-spacing:16px;font-size:32px;margin:6px 0 40px}}.capa .t{{color:{CR};font-size:24px;max-width:640px}}.capa>div{{flex:1}}.capa img{{height:720px;width:auto;flex:0 0 auto;object-fit:contain;border:8px solid {TI};border-radius:8px}}
+.proc{{display:flex;align-items:center;gap:14px;height:100%}}.proc figure{{flex:1;margin:0}}.proc img{{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border:3px solid {TI}}}.proc i{{font-size:50px;color:{TO};font-style:normal}}figcaption{{font-size:18px;margin-top:10px;line-height:1.35}}figcaption b{{display:block;font-family:'Alfa Slab One';font-weight:400;color:{TO};font-size:22px}}
+.split{{display:flex;gap:40px;height:100%}}.big{{height:100%;flex:0 0 auto;max-width:62%}}.txt{{flex:1}}ul{{padding-left:20px;margin:0 0 14px}}table{{border-collapse:collapse;margin-bottom:10px}}td{{border-bottom:1px solid #0002;padding:8px 30px 8px 0}}
+.cores{{display:flex;gap:18px}}.cor{{flex:1;display:flex;flex-direction:column;font-size:17px}}.cor .sw{{height:260px;border-radius:6px;margin-bottom:12px}}.cor b{{font-family:'Alfa Slab One';font-weight:400;font-size:26px}}.cor em{{color:#6b5f52;font-style:normal;margin-top:4px}}
+.cms{{display:flex;gap:18px}}.cm{{display:flex;align-items:center;gap:10px;font-size:18px}}.cm div{{width:60px;height:60px;border-radius:50%;border:2px solid {TI}}}.cm span{{color:#6b5f52}}
+.tipo{{display:flex;flex-direction:column;gap:22px}}.tipo p{{margin:0}}.lbl{{letter-spacing:5px;color:#6b5f52;font-size:16px!important}}.d{{color:#6b5f52;font-size:18px!important}}
+.vers{{display:flex;gap:30px;height:52%}}.vers figure,.vers2 figure{{margin:0;flex:1;text-align:center;display:flex;flex-direction:column;min-height:0}}.vers img,.vers2 img{{flex:1;min-height:0;object-fit:contain;width:100%}}.vers2{{display:flex;gap:30px;height:38%;margin-top:20px}}
+.errs{{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 40px}}.err{{margin:0}}.err .box{{height:330px;background:#fff;border:3px solid {TI};display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}}.err .box::after{{content:'';position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 3px),{TO} 50%,transparent calc(50% + 3px))}}.err img{{height:290px}}.err figcaption{{color:{TO};font-size:22px;font-weight:600}}
+.m3{{display:flex;gap:18px;height:50%}}.m3 figure,.m3b figure,.ap figure,.pc figure{{margin:0;display:flex;flex-direction:column;min-height:0}}.m3 figure{{flex:1}}.m3 img,.m3b img,.ap img,.pc img{{flex:1;min-height:0;width:100%;object-fit:cover;border:3px solid {TI}}}.m3b{{display:flex;gap:18px;height:36%;margin-top:14px}}.m3b figure:first-child{{flex:1.6}}.m3b figure{{flex:1}}
+.ap{{display:flex;gap:18px;height:92%}}.ap .tall{{flex:0 0 27%}}.apr{{flex:1;display:flex;flex-direction:column;gap:14px}}.apr figure{{flex:1}}.apr img{{object-fit:contain;background:#e9e2d4}}
+.pc{{display:flex;flex-direction:column;gap:18px;height:100%}}.pc figure:first-child{{flex:0 0 33%}}.pc figure{{flex:1}}.pc img{{object-fit:contain;background:#e9e2d4}}
+.sub{{margin:0 0 10px}}.v3{{height:86%}}.v3 figcaption{{text-align:left}}.var{{background:#E3311D}}.brf{{background:#F6B41E}}.brf h1,.brf .b,.brf .t{{color:#1E1914!important}}.brf .k{{color:#E0402A!important}}.brf .b{{letter-spacing:6px!important;font-size:26px!important}}.brf img{{border-color:#1E1914}}.bar{{display:flex;height:420px;border:3px solid #1E1914}}.bar div{{display:flex;flex-direction:column;justify-content:flex-end;padding:22px}}.bar b{{font-family:'Alfa Slab One';font-weight:400;font-size:64px;line-height:1}}.bar span{{font-size:26px;font-weight:600}}.bar em{{font-style:normal;font-size:18px}}.bar i{{font-style:normal;font-size:17px;margin-top:6px;opacity:.9}}.semm{{display:flex;gap:30px;height:84%}}.semm figure,.semr figure,.elm figure{{margin:0;display:flex;flex-direction:column;min-height:0}}.semm>figure{{flex:1}}.semm img,.semr img,.elm img{{flex:1;min-height:0;width:100%;object-fit:contain}}.semr{{flex:1.3;display:flex;flex-direction:column;gap:16px}}.semr figure{{flex:1}}.elm{{display:flex;gap:24px;height:84%}}.elm figure:first-child{{flex:1}}.elm figure:last-child{{flex:1.7}}.var .k{{color:#FFB703}}'''
+html=f'''<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@500;600&family=Caveat:wght@700&display=block" rel="stylesheet"><style>{css}{css_fx}</style></head><body>{"".join(P)}</body></html>'''
+open('estrutura.html','w',encoding='utf-8').write(html)

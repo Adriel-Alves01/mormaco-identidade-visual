@@ -1,0 +1,24 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#15110E; overflow:hidden; font-family:Outfit; color:#F6EFE3; }
+    #fi-tatu { position:absolute; left:190px; top:300px; width:700px; height:700px; }
+    #fi-linha { position:absolute; left:340px; top:1060px; width:400px; height:4px; background:#F2AE1C; }
+    #fi-a { position:absolute; left:0; right:0; top:1095px; text-align:center; font-family:Oswald; font-weight:600; font-size:64px; letter-spacing:14px; }
+    #fi-b { position:absolute; left:0; right:0; top:1200px; text-align:center; font-size:32px; letter-spacing:8px; color:#F2AE1C; }
+  </style>
+  <div id="root" data-composition-id="final" data-width="1080" data-height="1920">
+    <img id="fi-tatu" src="assets/tatu_linha.png" alt="">
+    <div id="fi-linha"></div>
+    <div id="fi-a">MORMAÇO</div>
+    <div id="fi-b" data-var-text="credito">IDENTIDADE VISUAL · FASE 1</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fi-tatu", { clipPath: "inset(0% 0% 100% 0%)", y: 40 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.9, ease: "power3.out" }, 0.2);
+    tl.fromTo("#fi-linha", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 0.8);
+    tl.fromTo("#fi-a", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out" }, 0.9);
+    tl.fromTo("#fi-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 1.2);
+    tl.fromTo("#fi-tatu", { scale: 1 }, { scale: 1.03, duration: 2.0, ease: "sine.inOut" }, 1.2);
+    window.__timelines["final"] = tl;
+  </script>
+</template>

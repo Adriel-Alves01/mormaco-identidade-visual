@@ -1,0 +1,26 @@
+{
+  "cores": {
+    "tomate": "#F51F12",
+    "manga": "#FFE100",
+    "bandeira": "#1E7F4A",
+    "creme": "#F6EFE3",
+    "tinta": "#1E1914",
+    "poente": [
+      "#D80C08",
+      "#FF2614",
+      "#FFAA00"
+    ]
+  },
+  "fontes": {
+    "titulo": "Alfa Slab One",
+    "texto": "Oswald"
+  },
+  "tamanhos_px": {
+    "h1": "34-56",
+    "h2": "26-32",
+    "h3": 20,
+    "texto": 17,
+    "botao": 15,
+    "legenda": 13
+  }
+}

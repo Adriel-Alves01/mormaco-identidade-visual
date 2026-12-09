@@ -1,0 +1,27 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#1E7F4A; overflow:hidden; font-family:Oswald; color:#F6EFE3; }
+    #fl-cab { position:absolute; left:150px; top:96px; display:flex; align-items:baseline; gap:28px; }
+    .fl-num { font-size:96px; font-weight:600; line-height:1; color:#F2AE1C; }
+    .fl-tit { font-size:66px; font-weight:600; line-height:1; }
+    #fl-masc { position:absolute; left:130px; top:330px; width:660px; transform-origin:50% 100%; filter:drop-shadow(0 24px 30px #0006); }
+    .fl-c { position:absolute; border-radius:20px; box-shadow:0 0 0 5px #1E1914, 0 30px 60px #0005; }
+  </style>
+  <div id="root" data-composition-id="florido" data-width="1920" data-height="1080">
+    <div id="fl-cab"><div class="fl-num">07</div><div class="fl-tit">TATU DE CAMISA FLORIDA</div></div>
+    <img id="fl-masc" src="assets/tatu_florido.png" alt="">
+    <img class="fl-c" id="fl-c1" src="assets/A_florido_sol.jpg" style="left:830px;top:250px;width:470px" alt="">
+    <img class="fl-c" id="fl-c2" src="assets/B_florido_selo.jpg" style="left:1350px;top:290px;width:450px" alt="">
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fl-cab > div", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power4.out" }, 0.1);
+    tl.fromTo("#fl-masc", { y: 700, rotation: -10 }, { y: 0, rotation: 0, duration: 0.8, ease: "back.out(1.3)" }, 0.2);
+    tl.fromTo("#fl-c1", { y: 120, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.0);
+    tl.fromTo("#fl-c2", { y: 120, opacity: 0, filter: "blur(10px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 1.25);
+    tl.to("#fl-masc", { rotation: 3, duration: 0.5, ease: "power2.inOut" }, 2.2);
+    tl.to("#fl-masc", { rotation: 0, duration: 0.6, ease: "power2.inOut" }, 2.7);
+    tl.to("#fl-masc, .fl-c, #fl-cab", { y: -1100, duration: 0.5, stagger: 0.05, ease: "power3.in" }, 5.4);
+    window.__timelines["florido"] = tl;
+  </script>
+</template>

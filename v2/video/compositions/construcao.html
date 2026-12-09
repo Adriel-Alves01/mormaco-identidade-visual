@@ -1,0 +1,95 @@
+<template>
+  <style>
+    #root { position:absolute; inset:0; background:#F6EFE3; overflow:hidden; font-family:Oswald; color:#1E1914; }
+    #co-papel { position:absolute; inset:0; background-image:linear-gradient(#1E191408 1px,transparent 1px),linear-gradient(90deg,#1E191408 1px,transparent 1px); background-size:48px 48px; }
+    #co-logo { position:absolute; left:860px; top:67px; width:1000px; height:1100px; transform:scale(0.86); transform-origin:0 0; }
+    #co-logo > * { position:absolute; left:0; top:0; width:1000px; height:1100px; }
+    #co-tatu { left:118.4px; top:51.5px; width:759.4px; height:759.4px; transform-origin:0 0; }
+    #co-tatu img { position:absolute; }
+    #co-tatu-cor { left:0; top:0; width:100%; height:100%; }
+    #co-tatu-halo { left:10.75%; top:8.5%; width:79%; height:84.15%; }
+    .co-col { position:absolute; left:150px; width:600px; }
+    #co-cab { top:150px; }
+    .co-num { font-size:150px; font-weight:600; line-height:1; color:#C8402A; }
+    .co-tit { font-size:84px; font-weight:600; line-height:1; letter-spacing:2px; margin-top:14px; }
+    #co-passos { top:500px; font-size:32px; line-height:1.75; }
+    #co-passos span { color:#C8402A; font-weight:600; margin-right:18px; }
+    #co-final { top:500px; }
+    .co-sub { font-size:30px; color:#1E1914b0; margin-top:10px; line-height:1.35; }
+  </style>
+  <div id="root" data-composition-id="construcao" data-width="1920" data-height="1080">
+    <div id="co-papel"></div>
+    <div id="co-cab" class="co-col"><div class="co-num">03</div><div class="co-tit">CONSTRUÇÃO</div></div>
+    <div id="co-passos" class="co-col">
+      <div id="co-p1"><span>1</span>Mascote no centro</div>
+      <div id="co-p2"><span>2</span>Círculo do sol · raio 390</div>
+      <div id="co-p3"><span>3</span>Pôr do sol em faixas</div>
+      <div id="co-p4"><span>4</span>Placa com chanfro</div>
+      <div id="co-p5"><span>5</span>Nome em Alfa Slab One</div>
+      <div id="co-p6"><span>6</span>Faixa em Oswald</div>
+    </div>
+    <div id="co-final" class="co-col"><div class="co-tit" style="font-size:64px">LOGO PRINCIPAL</div><div class="co-sub">O tatu passa por trás da placa<br>e o sol se põe atrás dele.</div></div>
+    <div id="co-logo" data-hold>
+      <svg viewBox="0 0 1000 1100">
+        <defs>
+          <clipPath id="co-disco"><circle cx="500" cy="640" r="390"/></clipPath>
+          <clipPath id="co-sobe"><rect id="co-sobe-r" x="0" y="1030" width="1000" height="800"/></clipPath>
+          <linearGradient id="co-poente" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="640"><stop offset="0.15" stop-color="#B8241A"/><stop offset="0.6" stop-color="#E0402A"/><stop offset="1" stop-color="#F58A2A"/></linearGradient>
+        </defs>
+        <g id="co-guias" stroke="#1E1914" stroke-opacity=".28" stroke-width="2" fill="none" stroke-dasharray="10 8">
+          <line x1="500" y1="160" x2="500" y2="1080"/><line x1="10" y1="640" x2="990" y2="640"/>
+          <circle cx="500" cy="640" r="390"/><line x1="30" y1="920" x2="970" y2="920"/><line x1="30" y1="250" x2="970" y2="250"/>
+        </g>
+        <g clip-path="url(#co-sobe)">
+          <circle cx="500" cy="640" r="390" fill="url(#co-poente)"/>
+          <g clip-path="url(#co-disco)">
+            <rect class="co-faixa" x="0" y="520" width="1000" height="8" fill="#F2AE1C"/>
+            <rect class="co-faixa" x="0" y="556" width="1000" height="11" fill="#F2AE1C"/>
+            <rect class="co-faixa" x="0" y="596" width="1000" height="15" fill="#F2AE1C"/>
+          </g>
+        </g>
+        <circle id="co-anel" cx="500" cy="640" r="390" fill="none" stroke="#1E1914" stroke-width="8" stroke-dasharray="2451" stroke-dashoffset="2451" transform="rotate(-90 500 640)"/>
+      </svg>
+      <div id="co-tatu"><img id="co-tatu-cor" src="assets/tatu_cor.png" alt=""><img id="co-tatu-halo" src="assets/tatu_logo.png" alt=""></div>
+      <svg viewBox="0 0 1000 1100">
+        <path id="co-placa" d="M60,640 H940 L940,640 L970,670 V890 L940,920 H60 L30,890 V670 Z" fill="#C8402A" stroke="#1E1914" stroke-width="10" stroke-linejoin="round"/>
+        <path id="co-filete" d="M74,654 H926 L956,684 V876 L926,906 H74 L44,876 V684 Z" fill="none" stroke="#F6EFE3" stroke-width="4" stroke-dasharray="2200" stroke-dashoffset="2200"/>
+        <path id="co-fita" d="M120,900 H880 L850,945 L880,990 H120 L150,945 Z" fill="#1E7F4A" stroke="#1E1914" stroke-width="8" stroke-linejoin="round"/>
+      </svg>
+      <img class="co-letra" src="assets/letra0.png" alt=""><img class="co-letra" src="assets/letra1.png" alt=""><img class="co-letra" src="assets/letra2.png" alt=""><img class="co-letra" src="assets/letra3.png" alt=""><img class="co-letra" src="assets/letra4.png" alt=""><img class="co-letra" src="assets/letra5.png" alt=""><img class="co-letra" src="assets/letra6.png" alt="">
+      <img id="co-subt" src="assets/subtitulo.png" alt="">
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const passo = (id, t) => {
+      tl.fromTo(id, { opacity: 0.22 }, { opacity: 1, duration: 0.2, ease: "power2.out" }, t);
+      tl.fromTo(id + " span", { scale: 0.6 }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, t);
+    };
+    tl.fromTo("#co-papel", { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+    tl.fromTo("#co-guias", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.1);
+    tl.fromTo("#co-cab > div", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.08, ease: "power4.out" }, 0.25);
+    tl.fromTo("#co-passos > div", { opacity: 0 }, { opacity: 0.22, duration: 0.3, stagger: 0.05 }, 0.4);
+    tl.fromTo("#co-tatu", { x: -211.4, y: -1.5, scale: 1.3781 }, { x: 0, y: 0, scale: 1, duration: 1.3, ease: "power2.inOut" }, 0.2);
+    tl.fromTo("#co-tatu-halo", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.1);
+    tl.fromTo("#co-tatu-cor", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 1.4);
+    passo("#co-p1", 0.85);
+    passo("#co-p2", 1.6);
+    tl.fromTo("#co-anel", { attr: { "stroke-dashoffset": 2451 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.9, ease: "power2.inOut" }, 1.6);
+    passo("#co-p3", 2.5);
+    tl.fromTo("#co-sobe-r", { attr: { y: 1030 } }, { attr: { y: 240 }, duration: 0.8, ease: "power3.out" }, 2.5);
+    tl.fromTo(".co-faixa", { x: -1000 }, { x: 0, duration: 0.5, stagger: 0.09, ease: "expo.out" }, 2.9);
+    passo("#co-p4", 3.6);
+    tl.fromTo("#co-placa", { scaleX: 0, svgOrigin: "500 780" }, { scaleX: 1, svgOrigin: "500 780", duration: 0.55, ease: "expo.out" }, 3.6);
+    tl.fromTo("#co-filete", { attr: { "stroke-dashoffset": 2200 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.7, ease: "power2.inOut" }, 3.95);
+    passo("#co-p5", 4.6);
+    tl.fromTo(".co-letra", { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, stagger: 0.08, ease: "back.out(1.7)" }, 4.6);
+    passo("#co-p6", 5.8);
+    tl.fromTo("#co-fita", { scaleX: 0, svgOrigin: "500 945" }, { scaleX: 1, svgOrigin: "500 945", duration: 0.5, ease: "expo.out" }, 5.8);
+    tl.fromTo("#co-subt", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 6.15);
+    tl.to("#co-guias", { opacity: 0, duration: 0.4 }, 6.9);
+    tl.to("#co-passos > div", { opacity: 0, filter: "blur(8px)", duration: 0.15, stagger: 0.04, ease: "power2.in" }, 7.0);
+    tl.fromTo("#co-final > div", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, stagger: 0.1, ease: "power4.out" }, 7.4);
+    window.__timelines["construcao"] = tl;
+  </script>
+</template>
